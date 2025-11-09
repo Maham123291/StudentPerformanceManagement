@@ -1,0 +1,55 @@
+﻿@model StudentPerformanceManagement.Models.Result
+
+@{
+    ViewData["Title"] = "Delete Result";
+}
+
+<div class="page-header">
+    <h1>Delete Result</h1>
+    <p class="page-subtitle">Are you sure you want to delete this result?</p>
+</div>
+
+<div class="row">
+    <div class="col-md-15 col-lg-15">
+        <div class="card" style="border: 2px solid var(--danger-color);">
+            <div class="card-header" style="background: #FFEBEE; border-bottom: 2px solid var(--danger-color);">
+                <h5 class="card-title" style="color: var(--danger-color); margin: 0;">
+                    <i class="fas fa-exclamation-triangle"></i> Confirm Deletion
+                </h5>
+            </div>
+            <div class="card-body">
+                <dl class="row" style="margin-bottom: 24px;">
+                    <dt class="col-sm-4">Student:</dt>
+                    <dd class="col-sm-8">
+                        <strong>@Model.Student.Name</strong>
+                    </dd>
+
+                    <dt class="col-sm-4">Course:</dt>
+                    <dd class="col-sm-8">@Model.CourseName</dd>
+
+                    <dt class="col-sm-4">Marks:</dt>
+                    <dd class="col-sm-8">
+                        <span style="font-size: 18px; font-weight: 600; color: var(--primary-color);">
+                            @Model.Marks / 100
+                        </span>
+                    </dd>
+                </dl>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle"></i>
+                    This action cannot be undone. The result will be permanently deleted from the system.
+                </div>
+
+                <form asp-action="Delete" style="margin-top: 32px;">
+                    <input type="hidden" asp-for="ResultID" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Yes, Delete Result
+                    </button>
+                    <a asp-controller="Reports" asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> No, Go Back
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

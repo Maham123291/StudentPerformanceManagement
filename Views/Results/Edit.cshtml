@@ -1,0 +1,120 @@
+﻿@model StudentPerformanceManagement.Models.Result
+
+@{
+    ViewData["Title"] = "Edit Result";
+}
+
+<div class="page-header">
+    <h1>Edit Student Result</h1>
+    <p class="page-subtitle">Update student marks for a course</p>
+</div>
+
+<div class="row">
+    <div class="col-md-15 col-lg-15">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Result Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="ResultID" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="StudentID" class="form-label">
+                            <i class="fas fa-user-graduate"></i> Select Student
+                        </label>
+                        <select asp-for="StudentID" class="form-control form-select student-select" asp-items="ViewBag.StudentID">
+                            <option value="">-- Select a Student --</option>
+                        </select>
+                        <span asp-validation-for="StudentID" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CourseName" class="form-label">
+                            <i class="fas fa-book"></i> Course Name
+                        </label>
+                        <input asp-for="CourseName" class="form-control" placeholder="e.g., Mathematics, Physics, Chemistry" />
+                        <span asp-validation-for="CourseName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Marks" class="form-label">
+                            <i class="fas fa-star"></i> Marks (Out of 100)
+                        </label>
+                        <input asp-for="Marks" class="form-control" type="number" min="0" max="100" placeholder="Enter marks between 0-100" />
+                        <span asp-validation-for="Marks" class="text-danger"></span>
+                        <small style="display: block; margin-top: 8px; color: var(--text-secondary);">
+                            <i class="fas fa-info-circle"></i> Enter marks between 0 and 100
+                        </small>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 32px;">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Update Result
+                        </button>
+                        <a asp-controller="Reports" asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+        
+            $('.student-select').select2({
+                placeholder: 'Search by ID or Name',
+                allowClear: true,
+                width: '100%',
+                theme: 'default'
+            });
+        });
+    </script>
+
+    <style>
+      
+        .select2-container--default .select2-selection--single {
+            height: 46px !important;
+            border: 2px solid var(--border-color) !important;
+            border-radius: 10px !important;
+            padding: 8px 16px !important;
+        }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {
+                line-height: 28px !important;
+                color: var(--text-primary) !important;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__arrow {
+                height: 44px !important;
+                right: 10px !important;
+            }
+
+        .select2-container--default.select2-container--focus .select2-selection--single {
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 4px rgba(108, 93, 211, 0.1) !important;
+        }
+
+        .select2-dropdown {
+            border: 2px solid var(--border-color) !important;
+            border-radius: 10px !important;
+        }
+
+        .select2-results__option--highlighted {
+            background-color: var(--primary-color) !important;
+        }
+    </style>
+}

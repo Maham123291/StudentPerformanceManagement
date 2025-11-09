@@ -1,0 +1,56 @@
+﻿@model StudentPerformanceManagement.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="page-header">
+    <h1>Add New Student</h1>
+    <p class="page-subtitle">Enter student information below</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-15 col-xl-15">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Student Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name" class="form-label">
+                            <i class="fas fa-user"></i> Student Name
+                        </label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter student full name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Age" class="form-label">
+                            <i class="fas fa-birthday-cake"></i> Age
+                        </label>
+                        <input asp-for="Age" class="form-control" type="number" min="5" max="25" placeholder="Enter student age" />
+                        <span asp-validation-for="Age" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 32px;">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Create Student
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

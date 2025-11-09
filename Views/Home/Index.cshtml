@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+@if (!User.Identity.IsAuthenticated)
+{
+<div style="background: white; padding: 30px 0;">
+        <div style="min-height: calc(98vh - 50px); display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div style="max-width: 900px; width: 100%; text-align: center; color: white; padding: 40px 20px;">
+            <div style="margin-bottom: 40px;">
+                <h1 style="font-size: 42px; font-weight: 700; margin-bottom: 16px; line-height: 1.2; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                    <i class="fas fa-graduation-cap" style="font-size: 42px;"></i>
+                    <span style="text-align: center;">Welcome to Student Management System</span>
+                </h1>
+                <p style="font-size: 18px; opacity: 0.95; max-width: 600px; margin: 0 auto 32px; line-height: 1.6;">
+                    Manage student records, track performance, and generate reports with our easy-to-use platform.
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap;">
+                <a asp-area="Identity" asp-page="/Account/Login" style="padding: 14px 32px; background: white; color: #667eea; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); transition: all 0.3s;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a asp-area="Identity" asp-page="/Account/Register" style="padding: 14px 32px; background: rgba(255, 255, 255, 0.2); color: white; border: 2px solid white; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; backdrop-filter: blur(10px); transition: all 0.3s;">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 700px; margin: 0 auto;">
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 24px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                    <i class="fas fa-user-graduate" style="font-size: 32px; margin-bottom: 12px;"></i>
+                    <div style="font-weight: 600; font-size: 15px;">Student Records</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 24px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                    <i class="fas fa-clipboard-list" style="font-size: 32px; margin-bottom: 12px;"></i>
+                    <div style="font-weight: 600; font-size: 15px;">Marks Management</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 24px; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                    <i class="fas fa-chart-bar" style="font-size: 32px; margin-bottom: 12px;"></i>
+                    <div style="font-weight: 600; font-size: 15px;">Reports & Analytics</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="page-subtitle">Welcome back, @User.Identity?.Name?.Split('@')[0]</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; padding: 28px; color: white; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+            <div style="position: relative; z-index: 1;">
+                <div style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; backdrop-filter: blur(10px);">
+                    <i class="fas fa-user-graduate" style="font-size: 24px;"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Manage Students</h3>
+                <p style="opacity: 0.9; font-size: 14px; margin-bottom: 20px; line-height: 1.5;">Add, edit, and view all student records</p>
+                <a asp-controller="Students" asp-action="Index" style="display: inline-flex; align-items: center; gap: 8px; background: white; color: #667eea; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px;">
+                    View Students <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); border-radius: 16px; padding: 28px; color: white; box-shadow: 0 10px 30px rgba(72, 187, 120, 0.3); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+            <div style="position: relative; z-index: 1;">
+                <div style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; backdrop-filter: blur(10px);">
+                    <i class="fas fa-clipboard-check" style="font-size: 24px;"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Add Results</h3>
+                <p style="opacity: 0.9; font-size: 14px; margin-bottom: 20px; line-height: 1.5;">Record student marks for courses</p>
+                <a asp-controller="Results" asp-action="Create" style="display: inline-flex; align-items: center; gap: 8px; background: white; color: #48bb78; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px;">
+                    Add Result <i class="fas fa-plus"></i>
+                </a>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%); border-radius: 16px; padding: 28px; color: white; box-shadow: 0 10px 30px rgba(237, 137, 54, 0.3); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+            <div style="position: relative; z-index: 1;">
+                <div style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; backdrop-filter: blur(10px);">
+                    <i class="fas fa-chart-line" style="font-size: 24px;"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Performance Reports</h3>
+                <p style="opacity: 0.9; font-size: 14px; margin-bottom: 20px; line-height: 1.5;">View comprehensive student reports</p>
+                <a asp-controller="Reports" asp-action="Index" style="display: inline-flex; align-items: center; gap: 8px; background: white; color: #ed8936; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px;">
+                    View Reports <i class="fas fa-chart-bar"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+}
